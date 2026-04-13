@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Tour 2026 ✈️ Chiikawa 歐洲之旅</title>
+    <style>
+        :root {
+            /* 倫敦：吉伊卡哇粉 */
+            --chiikawa-bg: #FFF0F5;
+            --chiikawa-border: #FFB6C1;
+            /* 巴黎：烏薩奇黃 */
+            --usagi-bg: #FFFDE7;
+            --usagi-border: #FFF176;
+            /* 慕尼黑：小八貓藍 */
+            --hachiware-bg: #E1F5FE;
+            --hachiware-border: #81D4FA;
+            
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfcfc;
+            color: var(--text-dark);
+            padding-top: 60px;
+        }
+
+        /* 頂部導航列 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+            font-size: 14px;
+            margin: 0 5px;
+        }
+
+        .nav-uk { background-color: var(--chiikawa-border); }
+        .nav-fr { background-color: var(--usagi-border); }
+        .nav-de { background-color: var(--hachiware-border); }
+
+        /* 行程區塊共用設定 */
+        section {
+            padding: 15px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #fff;
+        }
+
+        .city-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* 城市主題顏色 */
+        .city-uk { background-color: var(--chiikawa-bg); border: 2px solid var(--chiikawa-border); }
+        .city-fr { background-color: var(--usagi-bg); border: 2px solid var(--usagi-border); }
+        .city-de { background-color: var(--hachiware-bg); border: 2px solid var(--hachiware-border); }
+
+        /* 時間軸與卡片設計 */
+        .timeline-item {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ccc;
+        }
+
+        .city-uk .timeline-item { border-left-color: var(--chiikawa-border); }
+        .city-fr .timeline-item { border-left-color: var(--usagi-border); }
+        .city-de .timeline-item { border-left-color: var(--hachiware-border); }
+
+        .time { font-weight: bold; color: #555; font-size: 14px; margin-bottom: 5px; }
+        .title { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
+        
+        .food-box {
+            background-color: #fff8e1;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            border-left: 3px solid #ffb300;
+        }
+
+        .links a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: #4285F4;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        /* 交通標示 */
+        .transport {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            margin: -5px 0 10px 0;
+            padding: 5px;
+            border: 1px dashed #bbb;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.7);
+        }
+
+        /* 浮動回到頁首按鈕 */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #FFCDD2;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#uk-start" class="nav-uk">🌸 倫敦 (7/25-30)</a>
+        <a href="#fr-start" class="nav-fr">🐰 巴黎 (7/30-8/2)</a>
+        <a href="#de-start" class="nav-de">🐱 慕尼黑 (8/2-6)</a>
+    </nav>
+
+    <div id="uk-start" class="city-title city-uk">🇬🇧 倫敦篇：與吉伊卡哇散步 🐹</div>
+
+    <section class="city-uk" data-date="2026-07-25">
+        <h2>🗓️ 7/25 (Sat) 抵達與經典巡禮</h2>
+        <div class="timeline-item">
+            <div class="time">07:40 🛬 | 10:00 🚆</div>
+            <div class="title">抵達希斯洛機場 (LHR) & Heathrow Express</div>
+            <p>抵達倫敦！準備搭乘機場快線進入市區。</p>
+        </div>
+        <div class="timeline-item">
+            <div class="time">11:00</div>
+            <div class="title">🏨 Hilton London Metropole Check-in</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">12:30</div>
+            <div class="title">🏛️ 大笨鐘 & 西敏寺 (Big Ben & Westminster)</div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：The Red Lion</strong><br>
+                <strong>🤤 必吃理由：</strong>西敏寺周邊極具歷史感的英式酒吧，國會議員也愛！必點「經典英式牛肉派」補充體力 (£20-30)。
+                <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=The+Red+Lion+Parliament+Street+London" target="_blank">📍 餐廳導航</a></div>
+            </div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Big+Ben+London" target="_blank">📍 大笨鐘導航</a></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">16:30</div>
+            <div class="title">🛍️ Covent Garden 逛街</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐安排：Flat Iron (已預訂)</strong><br>
+                <strong>🤤 必吃理由：</strong>超高 CP 值牛排，飯後還有免費冰淇淋！
+            </div>
+        </div>
+    </section>
+
+    <section class="city-uk" data-date="2026-07-26">
+        <h2>🗓️ 7/26 (Sun) 皇室與科學之日</h2>
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="title">🏰 白金漢宮 (Buckingham Palace) & Hyde Park</div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Buckingham+Palace+London" target="_blank">📍 導航</a></div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：The Alfred Tennyson</strong><br>
+                <strong>🤤 必吃理由：</strong>從皇宮往博物館的路上，周日必吃經典的「Sunday Roast」烤肉 (£25-35)！
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">14:00</div>
+            <div class="title">🧪 科學博物館 & 自然史博物館</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐安排：Burger & Lobster Knightsbridge</strong><br>
+                <strong>🤤 必吃理由：</strong>爽吃龍蝦與漢堡大餐！
+            </div>
+        </div>
+    </section>
+
+    <section class="city-uk" data-date="2026-07-27">
+        <h2>🗓️ 7/27 (Mon) 魔法世界朝聖</h2>
+        <div class="transport">🚆 10:09 Euston 站搭車往 Watford Junction</div>
+        <div class="timeline-item">
+            <div class="time">11:15 - 15:30</div>
+            <div class="title">🧙 華納兄弟哈利波特影城</div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：The Backlot Cafe (影城內)</strong><br>
+                <strong>🤤 必吃理由：</strong>魔法迷必朝聖，只有這裡喝得到「奶油啤酒」！
+            </div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Warner+Bros+Studio+Tour+London" target="_blank">📍 導航</a></div>
+        </div>
+        <div class="transport">🚆 17:00 返回 Euston 站</div>
+        <div class="timeline-item">
+            <div class="title">🚉 Euston 站周邊晚餐</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐推薦：Roti King (Euston)</strong><br>
+                <strong>🤤 必吃理由：</strong>車站旁的地下傳奇小店，招牌印度煎餅配咖哩，CP值爆表 (£12-18)！
+            </div>
+        </div>
+    </section>
+
+    <div id="fr-start" class="city-title city-fr">🇫🇷 巴黎篇：與烏薩奇狂歡 🐰</div>
+
+    <section class="city-fr" data-date="2026-07-30">
+        <h2>🗓️ 7/30 (Thu) 啟程巴黎</h2>
+        <div class="timeline-item">
+            <div class="time">11:30</div>
+            <div class="title">🚉 抵達 St Pancras 準備搭車</div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：Lina Stores (Kings Cross)</strong><br>
+                <strong>🤤 必吃理由：</strong>車站旁的薄荷綠網美麵館，上車前吃一份「黑松露義大利麵」！
+            </div>
+        </div>
+        <div class="transport">🚆 14:31 搭乘 Eurostar 歐洲之星 (17:59 抵達巴黎北站)</div>
+        <div class="timeline-item">
+            <div class="time">18:30</div>
+            <div class="title">🏨 Hôtel Régence Etoile Check-in</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐推薦：Le Relais de l'Entrecôte (Porte Maillot)</strong><br>
+                <strong>🤤 必吃理由：</strong>離飯店近，巴黎傳奇「只賣秘製醬汁牛排」的餐廳，薯條無限續 (€35-45)！
+            </div>
+        </div>
+    </section>
+
+    <section class="city-fr" data-date="2026-08-01">
+        <h2>🗓️ 8/1 (Sat) 浪漫左岸與購物</h2>
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="title">🗼 巴黎鐵塔 (Eiffel Tower)</div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Eiffel+Tower" target="_blank">📍 導航</a></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">12:30</div>
+            <div class="title">⛪ 巴黎聖母院 & 盧森堡公園</div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：Les Antiquaires</strong><br>
+                <strong>🤤 必吃理由：</strong>左岸經典法式小酒館，必點「油封鴨」，享受優雅法式氛圍 (€30-40)。
+            </div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Notre+Dame+Paris" target="_blank">📍 導航</a></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">16:00</div>
+            <div class="title">🛍️ 拉法葉百貨 (Galeries Lafayette)</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐推薦：Pink Mamma</strong><br>
+                <strong>🤤 必吃理由：</strong>網美玻璃屋餐廳，推薦「松露披薩」，慶祝血拚大成功 (需提前預約)！
+            </div>
+        </div>
+    </section>
+
+    <div id="de-start" class="city-title city-de">🇩🇪 慕尼黑篇：與小八大口吃肉 🐱</div>
+
+    <section class="city-de" data-date="2026-08-02">
+        <h2>🗓️ 8/2 (Sun) 前進巴伐利亞</h2>
+        <div class="transport">✈️ 14:15 巴黎起飛 (LH2231) -> 15:45 抵達慕尼黑</div>
+        <div class="timeline-item">
+            <div class="time">18:00</div>
+            <div class="title">🏨 Courtyard by Marriott Munich Check-in</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">19:00</div>
+            <div class="title">🏛️ Marienplatz 瑪麗恩廣場</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐安排：Ruff's burger</strong><br>
+                <strong>🤤 必吃理由：</strong>輕鬆的美式漢堡，第一天抵達速戰速決的美味選擇！
+            </div>
+        </div>
+    </section>
+
+    <section class="city-de" data-date="2026-08-04">
+        <h2>🗓️ 8/4 (Tue) 汽車與皇宮之日</h2>
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="title">🏎️ BMW Museum & Olympiapark</div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=BMW+Museum+Munich" target="_blank">📍 導航</a></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">14:00</div>
+            <div class="title">🏰 寧芬堡宮 (Nymphenburg Palace)</div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：Schlosswirtschaft Schwaige</strong><br>
+                <strong>🤤 必吃理由：</strong>就在皇宮內！像貴族一樣享用「巴伐利亞手工肉丸」或「炸牛排」 (€20-30)。
+            </div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Nymphenburg+Palace" target="_blank">📍 導航</a></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">19:00</div>
+            <div class="title">🍽️ 晚餐安排</div>
+            <div class="food-box">
+                <strong>VAPIANO München Theatiner Straße (已安排)</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="city-de" data-date="2026-08-05">
+        <h2>🗓️ 8/5 (Wed) 啤酒花園乾杯</h2>
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="title">🌳 英國花園 (Englischer Garten)</div>
+            <div class="food-box">
+                <strong>🍽️ 午餐推薦：Chinesischer Turm 啤酒花園</strong><br>
+                <strong>🤤 必吃理由：</strong>慕尼黑夏天標配！必點「巨型蝴蝶圈 (Brezn)」和「烤雞」，在樹蔭下大口喝啤酒！
+            </div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Englischer+Garten+Munich" target="_blank">📍 導航</a></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">14:30</div>
+            <div class="title">👑 慕尼黑王宮 (Residenz)</div>
+            <div class="food-box">
+                <strong>🍽️ 晚餐安排：Hofbräuhaus München (皇家啤酒屋)</strong><br>
+                <strong>🤤 必吃理由：</strong>最經典的德國豬腳與黑啤酒，為歐洲壯遊畫下完美句點！
+            </div>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Munich+Residenz" target="_blank">📍 導航</a></div>
+        </div>
+    </section>
+
+    <button id="backToTop">🐹</button>
+
+    <script>
+        // 智慧滾動：載入時自動跳到今天的日期（如果在 2026 年旅程期間）
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            const currentDaySection = document.querySelector(`section[data-date="${today}"]`);
+            
+            if (currentDaySection) {
+                // 視覺提示：高亮當天卡片
+                currentDaySection.style.boxShadow = "0 0 15px rgba(255, 182, 193, 0.8)";
+                const yOffset = -70; 
+                const y = currentDaySection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }
+        };
+
+        // 浮動回到頁首按鈕邏輯
+        const backToTopBtn = document.getElementById("backToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        };
+
+        backToTopBtn.onclick = function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+    </script>
+</body>
+</html>
